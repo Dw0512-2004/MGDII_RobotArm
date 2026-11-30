@@ -2,8 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://t07fwwg8kivu" path="res://Resources/Gemini_Generated_Image_d7z3pnd7z3pnd7z3.png" id="1_872mj"]
 [ext_resource type="Script" uid="uid://b4j4iwh0dwrjp" path="res://Script/ItemSpawn.gd" id="3_knv7s"]
-[ext_resource type="PackedScene" uid="uid://rdu128urb6g6" path="res://Scene/can.tscn" id="4_3cyws"]
-[ext_resource type="PackedScene" uid="uid://c4ncoblvpkl14" path="res://Scene/red_box.tscn" id="5_riu2e"]
+[ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can.tscn" id="4_3cyws"]
 [ext_resource type="PackedScene" uid="uid://ct87sfq2xgb2y" path="res://Scene/claw_w__bones_and_constraints.tscn" id="6_riu2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_knv7s"]
@@ -206,7 +205,7 @@ path_joined = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78108484, 0)
 script = ExtResource("3_knv7s")
 item_scene_1 = ExtResource("4_3cyws")
-item_scene_2 = ExtResource("5_riu2e")
+item_scene_2 = ExtResource("4_3cyws")
 path_3d = NodePath("../Path3D")
 
 [node name="Timer" type="Timer" parent="URoller/ItemSpawner" unique_id=1561254422]
@@ -224,5 +223,5 @@ score_label = NodePath("../CanvasLayer/ScoreLabel")
 [connection signal="pressed" from="CanvasLayer/StopMenu/ResumeButton" to="claw w_ bones and constraints" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/RestartButton" to="claw w_ bones and constraints" method="_on_restart_button_pressed"]
 [connection signal="body_entered" from="Collector_01/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_red_entered"]
+[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
