@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bdql5q88gk8u2"]
 
 [ext_resource type="Texture2D" uid="uid://t07fwwg8kivu" path="res://Resources/Gemini_Generated_Image_d7z3pnd7z3pnd7z3.png" id="1_872mj"]
-[ext_resource type="PackedScene" uid="uid://breh81po17qss" path="res://Scene/robot_arm.tscn" id="2_872mj"]
 [ext_resource type="Script" uid="uid://b4j4iwh0dwrjp" path="res://Script/ItemSpawn.gd" id="3_knv7s"]
-[ext_resource type="PackedScene" uid="uid://bdae4ma3yxqas" path="res://Scene/blue_box.tscn" id="4_3cyws"]
+[ext_resource type="PackedScene" uid="uid://rdu128urb6g6" path="res://Scene/can.tscn" id="4_3cyws"]
 [ext_resource type="PackedScene" uid="uid://c4ncoblvpkl14" path="res://Scene/red_box.tscn" id="5_riu2e"]
+[ext_resource type="PackedScene" uid="uid://ct87sfq2xgb2y" path="res://Scene/claw_w__bones_and_constraints.tscn" id="6_riu2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_knv7s"]
 font_size = 80
@@ -149,24 +149,20 @@ label_settings = SubResource("LabelSettings_3cyws")
 horizontal_alignment = 1
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1086703556]
-transform = Transform3D(0.9999751, 0.0060529863, -0.0036449612, 0.0038466458, -0.033649437, 0.9994263, 0.005926863, -0.9994154, -0.03367188, -1.1680148, 4.4379697, 5.870391)
+transform = Transform3D(0.8683094, -0.22178176, 0.44367984, 0.047909416, 0.9277909, 0.37001204, -0.493704, -0.30002847, 0.8162349, 5.136223, 8.261755, 9.212998)
 fov = 95.3802
 
-[node name="RobotArm" parent="." unique_id=1652485373 node_paths=PackedStringArray("stop_menu", "score_label") instance=ExtResource("2_872mj")]
-transform = Transform3D(0.031708356, 0, 0.9994973, 0, 1, 0, -0.9994973, 0, 0.031708356, -0.78689194, -0.710068, 8.376236)
-stop_menu = NodePath("../CanvasLayer/StopMenu")
-score_label = NodePath("../CanvasLayer/ScoreLabel")
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=796636455]
-transform = Transform3D(1, 0, 0, 0, 0.9647867, 0.26303345, 0, -0.26303345, 0.9647867, 0, 1.5262649, 3.7535925)
+transform = Transform3D(1, 0, 0, 0, 0.9647867, 0.26303345, 0, -0.26303345, 0.9647867, 0, 1.5262649, 15.4645605)
 
 [node name="Collector_01" type="CSGMesh3D" parent="." unique_id=1762751460]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -4.2854805, -1.258728, 8.33494)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -7.808464, -1.258728, 0.43168926)
 use_collision = true
 mesh = SubResource("BoxMesh_jtteh")
 material = SubResource("StandardMaterial3D_iigix")
 
 [node name="Area3D" type="Area3D" parent="Collector_01" unique_id=1794772189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.496253, 0, 0)
 collision_layer = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_01/Area3D" unique_id=1635537091]
@@ -174,7 +170,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4582548, 0, 0)
 shape = SubResource("BoxShape3D_ib10u")
 
 [node name="Collector_02" type="CSGMesh3D" parent="." unique_id=1522772164]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 2.4465678, -1.258728, 8.283994)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.461049, -1.258728, 1.6307659)
 use_collision = true
 mesh = SubResource("BoxMesh_m6wtb")
 material = SubResource("StandardMaterial3D_872mj")
@@ -207,7 +203,7 @@ path_u_distance = 1.0
 path_joined = false
 
 [node name="ItemSpawner" type="Marker3D" parent="URoller" unique_id=699074226 node_paths=PackedStringArray("path_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47198486, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78108484, 0)
 script = ExtResource("3_knv7s")
 item_scene_1 = ExtResource("4_3cyws")
 item_scene_2 = ExtResource("5_riu2e")
@@ -217,10 +213,16 @@ path_3d = NodePath("../Path3D")
 wait_time = 2.0
 autostart = true
 
-[connection signal="pressed" from="CanvasLayer/TouchScreenButton" to="RobotArm" method="_on_touch_screen_button_pressed"]
-[connection signal="gui_input" from="CanvasLayer/SwipeZone" to="RobotArm" method="_on_swipe_zone_gui_input"]
-[connection signal="pressed" from="CanvasLayer/PauseButton" to="RobotArm" method="_on_pause_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/StopMenu/ResumeButton" to="RobotArm" method="_on_resume_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/StopMenu/RestartButton" to="RobotArm" method="_on_restart_button_pressed"]
-[connection signal="body_entered" from="Collector_01/Area3D" to="RobotArm" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="Collector_02/Area3D" to="RobotArm" method="_on_area_3d_body_red_entered"]
+[node name="claw w_ bones and constraints" parent="." unique_id=1076667700 node_paths=PackedStringArray("stop_menu", "score_label") instance=ExtResource("6_riu2e")]
+transform = Transform3D(-0.9987413, 0, 0.050156847, 0, 1, 0, -0.050156847, 0, -0.9987413, -0.5501387, -1.9328933, -0.45139503)
+stop_menu = NodePath("../CanvasLayer/StopMenu")
+score_label = NodePath("../CanvasLayer/ScoreLabel")
+
+[connection signal="pressed" from="CanvasLayer/TouchScreenButton" to="claw w_ bones and constraints" method="_on_touch_screen_button_pressed"]
+[connection signal="gui_input" from="CanvasLayer/SwipeZone" to="claw w_ bones and constraints" method="_on_swipe_zone_gui_input"]
+[connection signal="pressed" from="CanvasLayer/PauseButton" to="claw w_ bones and constraints" method="_on_pause_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/StopMenu/ResumeButton" to="claw w_ bones and constraints" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/StopMenu/RestartButton" to="claw w_ bones and constraints" method="_on_restart_button_pressed"]
+[connection signal="body_entered" from="Collector_01/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_red_entered"]

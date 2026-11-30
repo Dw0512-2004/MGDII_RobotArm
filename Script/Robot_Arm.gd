@@ -16,6 +16,7 @@ var max_swing_angle: float = deg_to_rad(75.0)
 
 #settings
 var is_animating: bool = false
+var is_claw_closed: bool = false      # 记录当前爪子状态：false 为张开，true 为闭合
 var body_in_range: RigidBody3D = null #sensors
 var held_object: RigidBody3D = null   #item holding
 var score: int = 0 #initial score record
@@ -59,32 +60,38 @@ func _on_grab_area_body_exited(body: Node3D) -> void:
 		body_in_range = null
 		print("box leave area")
 
-#button with animation
+#button with animation（按一下 GrabDown，再按一下 ReleasedOpen）
 func _on_touch_screen_button_pressed() -> void:
 	if not is_animating:
 		is_animating = true
-		anim_player.play("Grab_Down")
+		if not is_claw_closed:
+			is_claw_closed = true
+			anim_player.play("GrabDown/GrabDown")
+		else:
+			is_claw_closed = false
+			anim_player.play("ReleasedOpen/ReleasedOpen")
 
 func _on_animation_finished(anim_name: String) -> void:
-	if anim_name == "Grab_Down":
+	if anim_name == "GrabDown/GrabDown" or anim_name == "ReleasedOpen/ReleasedOpen":
 		is_animating = false
 
 #animation triggered
 func trigger_grab_check() -> void:
-	if held_object == null:
-		var overlapping_bodies = grab_area.get_overlapping_bodies()
-		var target_item: RigidBody3D = null
+	if is_claw_closed:
+		if held_object == null:
+			var overlapping_bodies = grab_area.get_overlapping_bodies()
+			var target_item: RigidBody3D = null
 
-		for body in overlapping_bodies:
-			if body is RigidBody3D and body != held_object:
-				target_item = body
-				break
+			for body in overlapping_bodies:
+				if body is RigidBody3D and body != held_object:
+					target_item = body
+					break
 
-		if target_item != null:
-			grab_item(target_item)
-			print("success grab")
-		else:
-			print("no box")
+			if target_item != null:
+				grab_item(target_item)
+				print("success grab")
+			else:
+				print("no box")
 	else:
 		release_item()
 		print("released")
