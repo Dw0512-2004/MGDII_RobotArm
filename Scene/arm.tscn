@@ -148,7 +148,7 @@ label_settings = SubResource("LabelSettings_3cyws")
 horizontal_alignment = 1
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1086703556]
-transform = Transform3D(0.8683094, -0.22178176, 0.44367984, 0.047909416, 0.9277909, 0.37001204, -0.493704, -0.30002847, 0.8162349, 5.136223, 8.261755, 9.212998)
+transform = Transform3D(0.8683094, -0.22178176, 0.44367984, 0.047909416, 0.9277909, 0.37001204, -0.493704, -0.30002847, 0.8162349, 5.136223, 3.2857647, 9.212998)
 fov = 95.3802
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=796636455]
@@ -223,5 +223,5 @@ score_label = NodePath("../CanvasLayer/ScoreLabel")
 [connection signal="pressed" from="CanvasLayer/StopMenu/ResumeButton" to="claw w_ bones and constraints" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/RestartButton" to="claw w_ bones and constraints" method="_on_restart_button_pressed"]
 [connection signal="body_entered" from="Collector_01/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_red_entered"]
 [connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_red_entered"]
