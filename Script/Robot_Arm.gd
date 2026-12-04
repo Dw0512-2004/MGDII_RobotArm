@@ -67,24 +67,32 @@ func _on_touch_screen_button_pressed() -> void:
 		if not is_claw_closed:
 			is_claw_closed = true
 			AudioManager.play_sfx("claw_grab")
-			anim_player.play("GrabDown/GrabDown")
+			anim_player.play("GrabDown/Action")
 		else:
 			is_claw_closed = false
 			AudioManager.play_sfx("claw_release")
 			anim_player.play("ReleasedOpen/ReleasedOpen")
 
 func _on_animation_finished(anim_name: String) -> void:
-	if anim_name == "GrabDown/GrabDown" or anim_name == "ReleasedOpen/ReleasedOpen":
+	if anim_name == "GrabDown/Action" or anim_name == "ReleasedOpen/ReleasedOpen":
 		is_animating = false
 
 #animation triggered
 func trigger_grab_check() -> void:
+	print("DEBUG: trigger_grab_check called")
+	print("DEBUG: Claw closed = ", is_claw_closed)
+
 	if is_claw_closed:
 		if held_object == null:
 			var overlapping_bodies = grab_area.get_overlapping_bodies()
+
+			print("DEBUG: Overlapping bodies = ", overlapping_bodies.size())
+
 			var target_item: RigidBody3D = null
 
 			for body in overlapping_bodies:
+				print("DEBUG: Detected body = ", body.name)
+
 				if body is RigidBody3D and body != held_object:
 					target_item = body
 					break
@@ -122,45 +130,29 @@ func grab_item(item: RigidBody3D) -> void:
 	print("grabbed: ", held_object.name)
 
 func release_item() -> void:
-	if held_object == null:
+	print("DEBUG: Release function triggered")
+
+	if not is_instance_valid(held_object):
+		print("DEBUG: No object to release")
+		held_object = null
 		return
 
-	#clear velocity, make sure box drop when released
-	held_object.linear_velocity = Vector3.ZERO
-	held_object.angular_velocity = Vector3.ZERO
-
-	#physics and collision recover
-	held_object.collision_layer = 1
-	held_object.collision_mask = 3
-	held_object.freeze = false
-
-	print("dropped!")
+	var item := held_object
 	held_object = null
 
-#collector
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body is RigidBody3D and body != held_object:
-		if body.is_in_group("Blue"):
-			add_score(1)
-			AudioManager.play_sfx("score_success")
-			show_floating_text("score +1", Color.GREEN, body.global_position)
-			body.queue_free()
-		elif body.is_in_group("Red"):
-			AudioManager.play_sfx("score_wrong")
-			show_floating_text("wrong！", Color.RED, body.global_position)
-			body.queue_free()
+	# Reset velocity
+	item.linear_velocity = Vector3.ZERO
+	item.angular_velocity = Vector3.ZERO
 
-func _on_area_3d_body_red_entered(body: Node3D) -> void:
-	if body is RigidBody3D and body != held_object:
-		if body.is_in_group("Red"):
-			add_score(1)
-			AudioManager.play_sfx("score_success")
-			show_floating_text("score +1", Color.GREEN, body.global_position)
-			body.queue_free()
-		elif body.is_in_group("Blue"):
-			AudioManager.play_sfx("score_wrong")
-			show_floating_text("wrong！", Color.RED, body.global_position)
-			body.queue_free()
+	# Restore collision
+	item.collision_layer = 1
+	item.collision_mask = 3
+
+	# Restore physics
+	item.freeze = false
+	item.sleeping = false
+
+	print("Successfully released: ", item.name)
 
 #word floating
 func show_floating_text(msg: String, text_color: Color, spawn_pos: Vector3) -> void:
@@ -216,3 +208,29 @@ func add_score(points: int) -> void:
 func update_score_ui() -> void:
 	if score_label != null:
 		score_label.text = "Score: " + str(score)
+
+
+func _on_blue_area_body_entered(body: Node3D) -> void:
+	if body is RigidBody3D and body != held_object:
+		if body.is_in_group("Blue"):
+			add_score(1)
+			AudioManager.play_sfx("score_success")
+			show_floating_text("score +1", Color.GREEN, body.global_position)
+			body.queue_free()
+		elif body.is_in_group("Red"):
+			AudioManager.play_sfx("score_wrong")
+			show_floating_text("wrong！", Color.RED, body.global_position)
+			body.queue_free()
+
+
+func _on_red_area_body_entered(body: Node3D) -> void:
+	if body is RigidBody3D and body != held_object:
+		if body.is_in_group("Red"):
+			add_score(1)
+			AudioManager.play_sfx("score_success")
+			show_floating_text("score +1", Color.GREEN, body.global_position)
+			body.queue_free()
+		elif body.is_in_group("Blue"):
+			AudioManager.play_sfx("score_wrong")
+			show_floating_text("wrong！", Color.RED, body.global_position)
+			body.queue_free()

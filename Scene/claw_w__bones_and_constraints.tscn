@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct87sfq2xgb2y"]
 
-[ext_resource type="PackedScene" uid="uid://bevk5nlw3jp7n" path="res://Claw animation/claw w_ bones and constraints.glb" id="1_4i8w6"]
+[ext_resource type="PackedScene" uid="uid://bevk5nlw3jp7n" path="res://Claw animation/1claw w_ bones and constraints.glb" id="1_4i8w6"]
 [ext_resource type="Script" uid="uid://b0wea5nkoggd" path="res://Script/Robot_Arm.gd" id="2_j50mw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jtteh"]
@@ -127,7 +127,29 @@ script = ExtResource("2_j50mw")
 grab_area = NodePath("Armature/Skeleton3D/Bone_004/Plane_002/GrabPoint")
 hold_point = NodePath("Armature/Skeleton3D/Bone_004/Plane_002/GrabPoint/Marker3D")
 
-[node name="GrabPoint" type="Area3D" parent="Armature/Skeleton3D/Bone_004/Plane_002" parent_id_path=PackedInt32Array(95950227) index="2" unique_id=1107873853]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(894891749) index="0" unique_id=478922615]
+bones/2/rotation = Quaternion(0.020435467, -8.521832e-09, -8.180442e-09, 0.9997912)
+bones/5/rotation = Quaternion(0.3007059, 0.95371693, -2.270266e-08, -7.200363e-08)
+bones/6/rotation = Quaternion(0.53878325, 0.8419885, -0.013622071, -0.024137324)
+bones/7/rotation = Quaternion(1.7245151e-08, 5.469463e-08, 0.30070573, 0.953717)
+bones/8/rotation = Quaternion(0.5655015, 0.8241349, 0.016278204, 0.027290693)
+
+[node name="Bone_009" parent="Armature/Skeleton3D" index="0" unique_id=1549983380]
+transform = Transform3D(0.8634008, -0.502317, 0.047080986, 0.5044901, 0.8605758, -0.06999351, -0.005357826, 0.084184356, 0.99643564, 1.0782428, 7.1180315, 0.2543037)
+
+[node name="Bone_005" parent="Armature/Skeleton3D" index="1" unique_id=2078434169]
+transform = Transform3D(-0.81915206, 0.5735765, -3.6351146e-08, 0.5730974, 0.81846774, 0.040862422, 0.023437755, 0.033472512, -0.99916476, 0.593629, 6.4265094, 0.22602282)
+
+[node name="Bone_008" parent="Armature/Skeleton3D" index="2" unique_id=977805242]
+transform = Transform3D(-0.82915497, 0.55638045, 0.05424297, 0.5590062, 0.8258717, 0.073807806, -0.0037324913, 0.09152025, -0.9957959, -1.080898, 7.1180315, 0.25430372)
+
+[node name="Bone_006" parent="Armature/Skeleton3D" index="3" unique_id=174552905]
+transform = Transform3D(0.81915206, -0.57357645, 5.3169913e-11, 0.57309735, 0.81846786, -0.040862422, 0.023437724, 0.033472538, 0.99916476, -0.5962844, 6.4265094, 0.22602282)
+
+[node name="Bone_004" parent="Armature/Skeleton3D" index="4" unique_id=2130387392]
+transform = Transform3D(1, -1.2366534e-07, -1.14644656e-07, 1.18877395e-07, 0.99916476, -0.040862422, 1.1960216e-07, 0.040862422, 0.99916476, 2.7405722e-10, 5.8427577, 0.20214939)
+
+[node name="GrabPoint" type="Area3D" parent="Armature/Skeleton3D/Bone_004/Plane_002" parent_id_path=PackedInt32Array(366856689) index="2" unique_id=1107873853]
 transform = Transform3D(6.5525208, -1.8647516e-07, -3.6309608e-10, 8.455402e-09, 6.5470476, 0.2677516, 4.887843e-08, -0.26775154, 6.547046, -1.2676336e-06, 3.9706497, -1.5861478)
 collision_layer = 2
 
@@ -137,6 +159,12 @@ shape = SubResource("BoxShape3D_jtteh")
 
 [node name="Marker3D" type="Marker3D" parent="Armature/Skeleton3D/Bone_004/Plane_002/GrabPoint" index="1" unique_id=970601972]
 transform = Transform3D(1, -2.0579005e-09, 2.8330698e-08, -3.782677e-08, -0.072447725, 0.99737227, -2.6862043e-08, -0.9973722, -0.07244772, -0.033595648, 1.1754289, 0.050395925)
+
+[node name="Bone_003" parent="Armature/Skeleton3D" index="5" unique_id=1419335456]
+transform = Transform3D(1, 1.9969082e-08, -1.986051e-08, -2.076395e-08, 0.99916476, -0.04086241, 1.9027935e-08, 0.04086241, 0.99916476, -1.23248665e-08, 5.2123632, 0.17636842)
+
+[node name="Bone_002" parent="Armature/Skeleton3D" index="6" unique_id=324874438]
+transform = Transform3D(1, -1.2731642e-09, 1.3817374e-09, 1.3285635e-09, 0.99916476, -0.040862422, -1.3285604e-09, 0.040862422, 0.99916476, -6.829697e-09, 0.89981717, 3.6041655e-08)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=539930939]
 libraries/GrabDown = SubResource("AnimationLibrary_5cjid")

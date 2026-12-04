@@ -1,6 +1,5 @@
-[gd_scene format=3 uid="uid://ct87sfq2xgb2y"]
+[gd_scene format=3 uid="uid://b88shu3p5l733"]
 
-[ext_resource type="PackedScene" uid="uid://bevk5nlw3jp7n" path="res://Claw animation/claw w_ bones and constraints.glb" id="1_b4e5a"]
 [ext_resource type="Script" uid="uid://b0wea5nkoggd" path="res://Script/Robot_Arm.gd" id="2_bxhft"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jtteh"]
@@ -122,12 +121,30 @@ _data = {
 &"ReleasedOpen": SubResource("Animation_77kuw")
 }
 
-[node name="claw w_ bones and constraints" unique_id=1076667700 node_paths=PackedStringArray("grab_area", "hold_point") instance=ExtResource("1_b4e5a")]
+[node name="claw w_ bones and constraints" unique_id=1076667700 node_paths=PackedStringArray("grab_area", "hold_point")]
 script = ExtResource("2_bxhft")
 grab_area = NodePath("Armature/Skeleton3D/Bone_004/Plane_002/GrabPoint")
 hold_point = NodePath("Armature/Skeleton3D/Bone_004/Plane_002/GrabPoint/Marker3D")
 
-[node name="GrabPoint" type="Area3D" parent="Armature/Skeleton3D/Bone_004/Plane_002" parent_id_path=PackedInt32Array(95950227) index="2" unique_id=1107873853]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(835824463) index="0" unique_id=1113277505]
+bones/5/rotation = Quaternion(0.3007059, 0.95371693, -2.270266e-08, -7.200363e-08)
+bones/6/rotation = Quaternion(0.26922747, 0.9626778, -0.0059742797, -0.027064357)
+bones/7/rotation = Quaternion(1.7245151e-08, 5.469463e-08, 0.30070573, 0.953717)
+bones/8/rotation = Quaternion(0.2731033, 0.96145976, 0.006723493, 0.031057307)
+
+[node name="Bone_009" parent="Armature/Skeleton3D" index="0" unique_id=1288575654]
+transform = Transform3D(0.99670583, 0.0660364, 0.047081, -0.0647074, 0.99747634, -0.029218309, -0.048891656, 0.026075576, 0.9984635, 1.0782428, 7.123229, 2.185754e-07)
+
+[node name="Bone_005" parent="Armature/Skeleton3D" index="1" unique_id=788296614]
+transform = Transform3D(-0.81915206, 0.5735765, -3.629797e-08, 0.5735765, 0.81915194, 3.3154333e-08, 4.875009e-08, 6.338766e-09, -1, 0.593629, 6.431129, 2.1321978e-07)
+
+[node name="Bone_008" parent="Armature/Skeleton3D" index="2" unique_id=1676463429]
+transform = Transform3D(-0.99683475, -0.05812347, 0.054242957, -0.056384623, 0.9978614, 0.033055574, -0.05604829, 0.029892463, -0.99798054, -1.080898, 7.123229, 2.2871531e-07)
+
+[node name="Bone_006" parent="Armature/Skeleton3D" index="3" unique_id=1654666433]
+transform = Transform3D(0.81915206, -0.57357645, -7.1054274e-15, 0.57357645, 0.81915206, -3.315433e-08, 1.9016547e-08, 2.7158436e-08, 1, -0.5962844, 6.431129, 2.057692e-07)
+
+[node name="GrabPoint" type="Area3D" parent="Armature/Skeleton3D/Bone_004/Plane_002" parent_id_path=PackedInt32Array(1227215353) index="2" unique_id=1107873853]
 transform = Transform3D(6.5525208, -1.8647516e-07, -3.6309608e-10, 8.455402e-09, 6.5470476, 0.2677516, 4.887843e-08, -0.26775154, 6.547046, -1.2676336e-06, 3.9706497, -1.5861478)
 collision_layer = 2
 

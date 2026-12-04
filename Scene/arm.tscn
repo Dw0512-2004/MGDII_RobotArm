@@ -7,7 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can.tscn" id="4_3cyws"]
 [ext_resource type="Texture2D" uid="uid://8ed52l8xwba2" path="res://Icon_Image/icon_restart.svg" id="4_jjvp0"]
 [ext_resource type="Texture2D" uid="uid://gciyv7arupib" path="res://Icon_Image/icon_quit.svg" id="5_d2s4r"]
-[ext_resource type="PackedScene" uid="uid://ct87sfq2xgb2y" path="res://Scene/claw_w__bones_and_constraints.tscn" id="6_riu2e"]
+[ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can1.tscn" id="7_1xwsj"]
+[ext_resource type="PackedScene" uid="uid://breh81po17qss" path="res://Scene/Robot_Arm.tscn" id="9_qdg64"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_knv7s"]
 font_size = 64
@@ -178,11 +179,11 @@ use_collision = true
 mesh = SubResource("BoxMesh_jtteh")
 material = SubResource("StandardMaterial3D_iigix")
 
-[node name="Area3D" type="Area3D" parent="Collector_01" unique_id=1794772189]
+[node name="BlueArea" type="Area3D" parent="Collector_01" unique_id=1794772189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.496253, 0, 0)
-collision_layer = 8
+collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_01/Area3D" unique_id=1635537091]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_01/BlueArea" unique_id=1635537091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4582548, 0, 0)
 shape = SubResource("BoxShape3D_ib10u")
 
@@ -192,10 +193,10 @@ use_collision = true
 mesh = SubResource("BoxMesh_m6wtb")
 material = SubResource("StandardMaterial3D_872mj")
 
-[node name="Area3D" type="Area3D" parent="Collector_02" unique_id=1494247797]
-collision_layer = 8
+[node name="RedArea" type="Area3D" parent="Collector_02" unique_id=1494247797]
+collision_mask = 5
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_02/Area3D" unique_id=1249478882]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_02/RedArea" unique_id=1249478882]
 shape = SubResource("BoxShape3D_dyu6y")
 
 [node name="URoller" type="Node3D" parent="." unique_id=936284798]
@@ -222,7 +223,7 @@ path_joined = false
 [node name="ItemSpawner" type="Marker3D" parent="URoller" unique_id=699074226 node_paths=PackedStringArray("path_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78108484, 0)
 script = ExtResource("3_knv7s")
-item_scene_1 = ExtResource("4_3cyws")
+item_scene_1 = ExtResource("7_1xwsj")
 item_scene_2 = ExtResource("4_3cyws")
 path_3d = NodePath("../Path3D")
 
@@ -230,17 +231,16 @@ path_3d = NodePath("../Path3D")
 wait_time = 2.0
 autostart = true
 
-[node name="claw w_ bones and constraints" parent="." unique_id=1076667700 node_paths=PackedStringArray("stop_menu", "score_label") instance=ExtResource("6_riu2e")]
-transform = Transform3D(-0.9987413, 0, 0.050156847, 0, 1, 0, -0.050156847, 0, -0.9987413, -0.5501387, -1.9328933, -0.45139503)
+[node name="RobotArm" parent="." unique_id=839419729 node_paths=PackedStringArray("stop_menu", "score_label") instance=ExtResource("9_qdg64")]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -0.837, -1.7523773, -0.243)
 stop_menu = NodePath("../CanvasLayer/StopMenu")
 score_label = NodePath("../CanvasLayer/ScoreLabel")
 
-[connection signal="pressed" from="CanvasLayer/TouchScreenButton" to="claw w_ bones and constraints" method="_on_touch_screen_button_pressed"]
-[connection signal="gui_input" from="CanvasLayer/SwipeZone" to="claw w_ bones and constraints" method="_on_swipe_zone_gui_input"]
-[connection signal="pressed" from="CanvasLayer/PauseButton" to="claw w_ bones and constraints" method="_on_pause_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/ResumeButton" to="claw w_ bones and constraints" method="_on_resume_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/RestartButton" to="claw w_ bones and constraints" method="_on_restart_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/HomeButton" to="claw w_ bones and constraints" method="_on_home_button_pressed"]
-[connection signal="body_entered" from="Collector_01/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_red_entered"]
-[connection signal="body_entered" from="Collector_02/Area3D" to="claw w_ bones and constraints" method="_on_area_3d_body_entered"]
+[connection signal="pressed" from="CanvasLayer/TouchScreenButton" to="RobotArm" method="_on_touch_screen_button_pressed"]
+[connection signal="gui_input" from="CanvasLayer/SwipeZone" to="RobotArm" method="_on_swipe_zone_gui_input"]
+[connection signal="pressed" from="CanvasLayer/PauseButton" to="RobotArm" method="_on_pause_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/ResumeButton" to="RobotArm" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/RestartButton" to="RobotArm" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/HomeButton" to="RobotArm" method="_on_home_button_pressed"]
+[connection signal="body_entered" from="Collector_01/BlueArea" to="RobotArm" method="_on_blue_area_body_entered"]
+[connection signal="body_entered" from="Collector_02/RedArea" to="RobotArm" method="_on_red_area_body_entered"]
