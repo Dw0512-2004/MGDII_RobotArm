@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct87sfq2xgb2y"]
 
-[ext_resource type="PackedScene" uid="uid://bevk5nlw3jp7n" path="res://claw w_ bones and constraints.glb" id="1_4i8w6"]
+[ext_resource type="PackedScene" uid="uid://bevk5nlw3jp7n" path="res://Claw animation/claw w_ bones and constraints.glb" id="1_4i8w6"]
 [ext_resource type="Script" uid="uid://b0wea5nkoggd" path="res://Script/Robot_Arm.gd" id="2_j50mw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jtteh"]

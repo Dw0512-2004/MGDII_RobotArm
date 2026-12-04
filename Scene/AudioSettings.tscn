@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://jpscbwe4b1ye"]
+
+[ext_resource type="Script" uid="uid://ueyt33q6eh5f" path="res://Script/AudioSettings.gd" id="1_hv3bl"]
+[ext_resource type="Texture2D" uid="uid://d1qacaijka2v5" path="res://Icon_Image/icon_back.svg" id="2_b5br4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_header"]
+font_size = 54
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 8
+outline_color = Color(0.1, 0.16, 0.22, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_row"]
+font_size = 34
+font_color = Color(0.9, 0.95, 1, 1)
+
+[node name="AudioSettings" type="Control" unique_id=1084800779]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hv3bl")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1640267068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.16, 0.22, 1)
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1387042107]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -230.0
+offset_right = 360.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="MainVBox" unique_id=108490632]
+layout_mode = 2
+text = "AUDIO SETTINGS"
+label_settings = SubResource("LabelSettings_header")
+horizontal_alignment = 1
+
+[node name="MasterRow" type="HBoxContainer" parent="MainVBox" unique_id=969959758]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="MasterLabel" type="Label" parent="MainVBox/MasterRow" unique_id=1347393069]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Master"
+label_settings = SubResource("LabelSettings_row")
+
+[node name="MasterSlider" type="HSlider" parent="MainVBox/MasterRow" unique_id=1889215432]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 44)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.85
+
+[node name="MasterValueLabel" type="Label" parent="MainVBox/MasterRow" unique_id=933399589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "85%"
+label_settings = SubResource("LabelSettings_row")
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="MainVBox" unique_id=2087880058]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="MusicLabel" type="Label" parent="MainVBox/MusicRow" unique_id=1500468372]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Music"
+label_settings = SubResource("LabelSettings_row")
+
+[node name="MusicSlider" type="HSlider" parent="MainVBox/MusicRow" unique_id=1469608592]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 44)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.75
+
+[node name="MusicValueLabel" type="Label" parent="MainVBox/MusicRow" unique_id=990954367]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "75%"
+label_settings = SubResource("LabelSettings_row")
+horizontal_alignment = 2
+
+[node name="SFXRow" type="HBoxContainer" parent="MainVBox" unique_id=1944483973]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="SFXLabel" type="Label" parent="MainVBox/SFXRow" unique_id=1857179535]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "SFX"
+label_settings = SubResource("LabelSettings_row")
+
+[node name="SFXSlider" type="HSlider" parent="MainVBox/SFXRow" unique_id=492923049]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 44)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.9
+
+[node name="SFXValueLabel" type="Label" parent="MainVBox/SFXRow" unique_id=1594719241]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "90%"
+label_settings = SubResource("LabelSettings_row")
+horizontal_alignment = 2
+
+[node name="BackButton" type="TextureButton" parent="MainVBox" unique_id=710336389]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_b5br4")
+ignore_texture_size = true
+stretch_mode = 5

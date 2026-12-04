@@ -13,11 +13,7 @@ config_version=5
 config/name="MGDII"
 run/main_scene="res://Scene/UI/MainMenu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
-
-[audio]
-
-buses/default_bus_layout="res://default_bus_layout.tres"
+config/icon="res://Icon_Image/icon.svg"
 
 [autoload]
 

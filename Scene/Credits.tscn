@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://wu60p23mcc7"]
+
+[ext_resource type="Texture2D" uid="uid://d1qacaijka2v5" path="res://Icon_Image/icon_back.svg" id="1_s2xlg"]
+[ext_resource type="Script" uid="uid://cmvqfgi5iee24" path="res://Script/Credits.gd" id="1_shr20"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_header"]
+font_size = 54
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 8
+outline_color = Color(0.1, 0.16, 0.22, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_role"]
+font_size = 32
+font_color = Color(0.9, 0.95, 1, 1)
+
+[node name="Credits" type="Control" unique_id=75995910]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shr20")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1636972352]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.16, 0.22, 1)
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=466289566]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -220.0
+offset_right = 380.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="MainVBox" unique_id=2121791465]
+layout_mode = 2
+text = "CREDITS"
+label_settings = SubResource("LabelSettings_header")
+horizontal_alignment = 1
+
+[node name="Role1" type="Label" parent="MainVBox" unique_id=437630808]
+layout_mode = 2
+text = "UI/UX & Audio: Hing Bei Feng"
+label_settings = SubResource("LabelSettings_role")
+horizontal_alignment = 1
+
+[node name="Role2" type="Label" parent="MainVBox" unique_id=962019544]
+layout_mode = 2
+text = "3D Model / Animation: Brandon Cheong Wai Kit"
+label_settings = SubResource("LabelSettings_role")
+horizontal_alignment = 1
+
+[node name="Role3" type="Label" parent="MainVBox" unique_id=875181521]
+layout_mode = 2
+text = "Gameplay / Coding: Ng Jian Yang"
+label_settings = SubResource("LabelSettings_role")
+horizontal_alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="MainVBox" unique_id=67762677]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("1_s2xlg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="MainVBox/BackButton" to="." method="_on_back_button_pressed"]

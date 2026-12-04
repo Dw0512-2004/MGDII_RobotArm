@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://bruvpdyybcbj6"]
+
+[ext_resource type="Script" uid="uid://bat7vbmqrytrs" path="res://Script/HowToPlay.gd" id="1_1icq5"]
+[ext_resource type="Texture2D" uid="uid://2vrkaputw7pr" path="res://Icon_Image/tut_step1_swipe.svg" id="1_pbq44"]
+[ext_resource type="Texture2D" uid="uid://c6s802aoho2fk" path="res://Icon_Image/tut_step2_grab.svg" id="2_1icq5"]
+[ext_resource type="Texture2D" uid="uid://wqp52ncjoe57" path="res://Icon_Image/tut_step3_sort.svg" id="3_s5tjx"]
+[ext_resource type="Texture2D" uid="uid://d1qacaijka2v5" path="res://Icon_Image/icon_back.svg" id="4_flk6m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_header"]
+font_size = 54
+font_color = Color(0.95, 0.98, 1, 1)
+outline_size = 8
+outline_color = Color(0.1, 0.16, 0.22, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_caption"]
+font_size = 22
+font_color = Color(0.85, 0.92, 0.98, 1)
+
+[node name="HowToPlay" type="Control" unique_id=1236591021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1icq5")
+
+[node name="Background" type="ColorRect" parent="." unique_id=444262438]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.16, 0.22, 1)
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1147623088]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -270.0
+offset_right = 460.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="MainVBox" unique_id=824143478]
+layout_mode = 2
+text = "HOW TO PLAY"
+label_settings = SubResource("LabelSettings_header")
+horizontal_alignment = 1
+
+[node name="CardsHBox" type="HBoxContainer" parent="MainVBox" unique_id=585624794]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Card1" type="VBoxContainer" parent="MainVBox/CardsHBox" unique_id=1106617966]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step1Img" type="TextureRect" parent="MainVBox/CardsHBox/Card1" unique_id=769651549]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture = ExtResource("1_pbq44")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Step1Text" type="Label" parent="MainVBox/CardsHBox/Card1" unique_id=574540515]
+layout_mode = 2
+text = "Swipe Left / Right to Aim"
+label_settings = SubResource("LabelSettings_caption")
+horizontal_alignment = 1
+
+[node name="Card2" type="VBoxContainer" parent="MainVBox/CardsHBox" unique_id=396924691]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step2Img" type="TextureRect" parent="MainVBox/CardsHBox/Card2" unique_id=655384544]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture = ExtResource("2_1icq5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Step2Text" type="Label" parent="MainVBox/CardsHBox/Card2" unique_id=422437550]
+layout_mode = 2
+text = "Tap Claw Button to Grab"
+label_settings = SubResource("LabelSettings_caption")
+horizontal_alignment = 1
+
+[node name="Card3" type="VBoxContainer" parent="MainVBox/CardsHBox" unique_id=1707344427]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Step3Img" type="TextureRect" parent="MainVBox/CardsHBox/Card3" unique_id=155820662]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture = ExtResource("3_s5tjx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Step3Text" type="Label" parent="MainVBox/CardsHBox/Card3" unique_id=1332593068]
+layout_mode = 2
+text = "Drop in Matching Color Bin"
+label_settings = SubResource("LabelSettings_caption")
+horizontal_alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="MainVBox" unique_id=1244524219]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_flk6m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="MainVBox/BackButton" to="." method="_on_back_button_pressed"]

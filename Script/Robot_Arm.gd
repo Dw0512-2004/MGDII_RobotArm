@@ -66,9 +66,11 @@ func _on_touch_screen_button_pressed() -> void:
 		is_animating = true
 		if not is_claw_closed:
 			is_claw_closed = true
+			AudioManager.play_sfx("claw_grab")
 			anim_player.play("GrabDown/GrabDown")
 		else:
 			is_claw_closed = false
+			AudioManager.play_sfx("claw_release")
 			anim_player.play("ReleasedOpen/ReleasedOpen")
 
 func _on_animation_finished(anim_name: String) -> void:
@@ -99,6 +101,7 @@ func trigger_grab_check() -> void:
 #core mechanics
 func grab_item(item: RigidBody3D) -> void:
 	held_object = item
+	AudioManager.play_sfx("item_grabbed")
 	
 	var parent_node = held_object.get_parent()
 	if parent_node is PathFollow3D:
@@ -139,9 +142,11 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is RigidBody3D and body != held_object:
 		if body.is_in_group("Blue"):
 			add_score(1)
+			AudioManager.play_sfx("score_success")
 			show_floating_text("score +1", Color.GREEN, body.global_position)
 			body.queue_free()
 		elif body.is_in_group("Red"):
+			AudioManager.play_sfx("score_wrong")
 			show_floating_text("wrong！", Color.RED, body.global_position)
 			body.queue_free()
 
@@ -149,9 +154,11 @@ func _on_area_3d_body_red_entered(body: Node3D) -> void:
 	if body is RigidBody3D and body != held_object:
 		if body.is_in_group("Red"):
 			add_score(1)
+			AudioManager.play_sfx("score_success")
 			show_floating_text("score +1", Color.GREEN, body.global_position)
 			body.queue_free()
 		elif body.is_in_group("Blue"):
+			AudioManager.play_sfx("score_wrong")
 			show_floating_text("wrong！", Color.RED, body.global_position)
 			body.queue_free()
 
@@ -180,21 +187,30 @@ func show_floating_text(msg: String, text_color: Color, spawn_pos: Vector3) -> v
 	tween.chain().tween_callback(label.queue_free)
 	
 func _on_pause_button_pressed() -> void:
+	AudioManager.play_sfx("ui_click")
 	get_tree().paused = true     #freeze game
 	stop_menu.visible = true     #show pause menu
 
 func _on_resume_button_pressed() -> void:
+	AudioManager.play_sfx("ui_click")
 	stop_menu.visible = false    #hide pause menu
 	get_tree().paused = false    #resume game
 
 func _on_restart_button_pressed() -> void:
+	AudioManager.play_sfx("ui_click")
 	#restart game
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
+func _on_home_button_pressed() -> void:
+	AudioManager.play_sfx("ui_back")
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scene/MainMenu.tscn")
+
 #score
 func add_score(points: int) -> void:
 	score += points
+	AudioManager.submit_score(score)
 	update_score_ui()
 
 func update_score_ui() -> void:
