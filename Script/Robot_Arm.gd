@@ -5,6 +5,7 @@ extends Node3D
 @export var hold_point: Node3D    #position item hold
 @export var stop_menu: Control
 @export var score_label: Label
+@export var arm_slider: Control
 
 #rotation
 var rotation_speed: float = 0.005
@@ -36,18 +37,30 @@ func _process(delta: float) -> void:
 		held_object.global_position = hold_point.global_position
 		held_object.global_rotation = hold_point.global_rotation
 
-#gesture swipe position
+#horizontal slider controller (bottom-left)
 func _on_swipe_zone_gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed and active_touch_index == -1:
 			active_touch_index = event.index
+			_update_arm_from_slider_x(event.position.x)
 		elif not event.pressed and event.index == active_touch_index:
 			active_touch_index = -1
 
 	elif event is InputEventScreenDrag:
 		if event.index == active_touch_index:
-			angle_offset -= event.relative.x * rotation_speed
-			angle_offset = clamp(angle_offset, -max_swing_angle, max_swing_angle)
+			_update_arm_from_slider_x(event.position.x)
+
+func _update_arm_from_slider_x(local_x: float) -> void:
+	if arm_slider == null:
+		return
+	var pad: float = 42.0
+	var usable_w: float = max(arm_slider.size.x - pad * 2.0, 1.0)
+	var t: float = clamp((local_x - pad) / usable_w, 0.0, 1.0)
+	# t = 0.0 (far left) -> +max_swing_angle (swing left); t = 1.0 (far right) -> -max_swing_angle (swing right)
+	angle_offset = lerp(max_swing_angle, -max_swing_angle, t)
+	var knob := arm_slider.get_node_or_null("SliderKnob") as Control
+	if knob != null:
+		knob.position.x = pad + t * usable_w - knob.size.x * 0.5
 
 #detection
 func _on_grab_area_body_entered(body: Node3D) -> void:
