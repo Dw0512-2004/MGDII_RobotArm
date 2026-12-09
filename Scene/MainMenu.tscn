@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ne0sxch7n3un" path="res://Icon_Image/icon_play.svg" id="1_o3nbu"]
 [ext_resource type="Script" uid="uid://b1sdorwsp823o" path="res://Script/MainMenu.gd" id="1_v3p41"]
+[ext_resource type="Texture2D" uid="uid://ceglpy1hut7w1" path="res://Main_menu_BG.jpeg" id="2_6nqpc"]
 [ext_resource type="Texture2D" uid="uid://gciyv7arupib" path="res://Icon_Image/icon_quit.svg" id="2_v3p41"]
 [ext_resource type="Texture2D" uid="uid://dnoyvt164wy4e" path="res://Icon_Image/icon_help.svg" id="3_6nqpc"]
 [ext_resource type="Texture2D" uid="uid://bwxtqwpuduppk" path="res://Icon_Image/icon_settings.svg" id="4_qf8tx"]
@@ -37,6 +38,18 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.11, 0.16, 0.22, 1)
 
+[node name="MainMenu_Background_Image" type="TextureRect" parent="." unique_id=1485073827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_6nqpc")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="CenterVBox" type="VBoxContainer" parent="." unique_id=1448467857]
 layout_mode = 1
 anchors_preset = 8
@@ -55,7 +68,7 @@ alignment = 1
 
 [node name="TitleLabel" type="Label" parent="CenterVBox" unique_id=1890255902]
 layout_mode = 2
-text = "ROBO-SORT 3D"
+text = "ROBOT ARM"
 label_settings = SubResource("LabelSettings_title")
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -4,11 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://cspbb6bskiq3e" path="res://Icon_Image/icon_pause.svg" id="2_1xwsj"]
 [ext_resource type="Script" uid="uid://b4j4iwh0dwrjp" path="res://Script/ItemSpawn.gd" id="3_knv7s"]
 [ext_resource type="Texture2D" uid="uid://ne0sxch7n3un" path="res://Icon_Image/icon_play.svg" id="3_qdg64"]
-[ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can.tscn" id="4_3cyws"]
 [ext_resource type="Texture2D" uid="uid://8ed52l8xwba2" path="res://Icon_Image/icon_restart.svg" id="4_jjvp0"]
 [ext_resource type="Texture2D" uid="uid://gciyv7arupib" path="res://Icon_Image/icon_quit.svg" id="5_d2s4r"]
-[ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can1.tscn" id="7_1xwsj"]
-[ext_resource type="PackedScene" uid="uid://breh81po17qss" path="res://Scene/Robot_Arm.tscn" id="9_qdg64"]
+[ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can.tscn" id="7_1xwsj"]
+[ext_resource type="PackedScene" uid="uid://breh81po17qss" path="res://Scene/robot_arm.tscn" id="9_qdg64"]
+[ext_resource type="Texture2D" uid="uid://pvdglnpnqaqt" path="res://Icon_Image/slider_track.svg" id="10_track"]
+[ext_resource type="Texture2D" uid="uid://c8n4jl7bnn6lc" path="res://Icon_Image/slider_knob.svg" id="11_knob"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_knv7s"]
 font_size = 64
@@ -65,19 +66,30 @@ texture_normal = ExtResource("1_g5sxh")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="SwipeZone" type="ColorRect" parent="CanvasLayer" unique_id=942192678]
-self_modulate = Color(1, 1, 1, 0.17254902)
-anchors_preset = -1
-anchor_left = 0.0050000004
-anchor_top = 0.83800006
-anchor_right = 0.36900002
+[node name="ArmSliderController" type="TextureRect" parent="CanvasLayer" unique_id=942192678]
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 0.23999977
-offset_top = -0.024047852
-offset_right = -0.088012695
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.44, 0, 0, 1)
+offset_left = 28.0
+offset_top = -142.0
+offset_right = 408.0
+offset_bottom = -32.0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("10_track")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SliderKnob" type="TextureRect" parent="CanvasLayer/ArmSliderController" unique_id=1127518693]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 27.0
+offset_right = 218.0
+offset_bottom = 83.0
+mouse_filter = 2
+texture = ExtResource("11_knob")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PauseButton" type="TextureButton" parent="CanvasLayer" unique_id=1382846693]
 anchors_preset = 1
@@ -224,20 +236,21 @@ path_joined = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78108484, 0)
 script = ExtResource("3_knv7s")
 item_scene_1 = ExtResource("7_1xwsj")
-item_scene_2 = ExtResource("4_3cyws")
+item_scene_2 = ExtResource("7_1xwsj")
 path_3d = NodePath("../Path3D")
 
 [node name="Timer" type="Timer" parent="URoller/ItemSpawner" unique_id=1561254422]
 wait_time = 2.0
 autostart = true
 
-[node name="RobotArm" parent="." unique_id=839419729 node_paths=PackedStringArray("stop_menu", "score_label") instance=ExtResource("9_qdg64")]
+[node name="RobotArm" parent="." unique_id=839419729 node_paths=PackedStringArray("stop_menu", "score_label", "arm_slider") instance=ExtResource("9_qdg64")]
 transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -0.837, -1.7523773, -0.243)
 stop_menu = NodePath("../CanvasLayer/StopMenu")
 score_label = NodePath("../CanvasLayer/ScoreLabel")
+arm_slider = NodePath("../CanvasLayer/ArmSliderController")
 
 [connection signal="pressed" from="CanvasLayer/TouchScreenButton" to="RobotArm" method="_on_touch_screen_button_pressed"]
-[connection signal="gui_input" from="CanvasLayer/SwipeZone" to="RobotArm" method="_on_swipe_zone_gui_input"]
+[connection signal="gui_input" from="CanvasLayer/ArmSliderController" to="RobotArm" method="_on_swipe_zone_gui_input"]
 [connection signal="pressed" from="CanvasLayer/PauseButton" to="RobotArm" method="_on_pause_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/ResumeButton" to="RobotArm" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/RestartButton" to="RobotArm" method="_on_restart_button_pressed"]
