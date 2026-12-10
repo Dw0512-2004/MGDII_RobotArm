@@ -55,9 +55,14 @@ func _update_arm_from_slider_x(local_x: float) -> void:
 		return
 	var pad: float = 42.0
 	var usable_w: float = max(arm_slider.size.x - pad * 2.0, 1.0)
-	var t: float = clamp((local_x - pad) / usable_w, 0.0, 1.0)
-	# t = 0.0 (far left) -> +max_swing_angle (swing left); t = 1.0 (far right) -> -max_swing_angle (swing right)
-	angle_offset = lerp(max_swing_angle, -max_swing_angle, t)
+	var t: float = clamp(
+		(local_x - pad) / usable_w,
+		0.0,
+		1.0
+	)
+	
+	# Corrected rotation direction
+	angle_offset = lerp(-max_swing_angle, max_swing_angle, t)
 	var knob := arm_slider.get_node_or_null("SliderKnob") as Control
 	if knob != null:
 		knob.position.x = pad + t * usable_w - knob.size.x * 0.5
@@ -225,25 +230,41 @@ func update_score_ui() -> void:
 
 func _on_blue_area_body_entered(body: Node3D) -> void:
 	if body is RigidBody3D and body != held_object:
+		if body.is_queued_for_deletion():
+			return
+
 		if body.is_in_group("Blue"):
 			add_score(1)
 			AudioManager.play_sfx("score_success")
 			show_floating_text("score +1", Color.GREEN, body.global_position)
 			body.queue_free()
+
 		elif body.is_in_group("Red"):
-			AudioManager.play_sfx("score_wrong")
-			show_floating_text("wrong！", Color.RED, body.global_position)
+			wrong_feedback(body.global_position)
 			body.queue_free()
 
 
 func _on_red_area_body_entered(body: Node3D) -> void:
 	if body is RigidBody3D and body != held_object:
+		if body.is_queued_for_deletion():
+			return
+
 		if body.is_in_group("Red"):
 			add_score(1)
 			AudioManager.play_sfx("score_success")
 			show_floating_text("score +1", Color.GREEN, body.global_position)
 			body.queue_free()
+
 		elif body.is_in_group("Blue"):
-			AudioManager.play_sfx("score_wrong")
-			show_floating_text("wrong！", Color.RED, body.global_position)
+			wrong_feedback(body.global_position)
 			body.queue_free()
+
+func wrong_feedback(spawn_pos: Vector3) -> void:
+	# Sound feedback
+	AudioManager.play_sfx("score_wrong")
+
+	# Visual feedback
+	show_floating_text("WRONG!", Color.RED, spawn_pos)
+
+	# Vibration feedback
+	Input.vibrate_handheld(200)

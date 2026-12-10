@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://bq3qg8wu4fp75"]
+
+[ext_resource type="Texture2D" uid="uid://7eie7lr5p02b" path="res://Blue Box container_Blue Box_container.png" id="1_gie8e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m6wtb"]
+size = Vector3(2.3988266, 0.12084961, 2.3911438)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8g73"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = ExtResource("1_gie8e")
+roughness = 0.669643
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6ra6s"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1.665304, 2, 1.2085224, 3.33563),
+"format": 34896613377,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAAAEAAEAAgADAAUAAgAFAAAAAAAGAAQAAAAFAAYABQAHAAYABQAIAAcABAAGAAkABAAJAAEAAQAJAAMACQAKAAMACQALAAoA"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAI3MAAD//wAADzMAAAAAAAAPMwAAAAD//w8zAAD//wAAjcwAAAAA//+NzAAA/////43MAAD///Z6//8AAAAA9nr//wAA/////w8zAAAAABqLAAAAAP//GosAAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0e2v2"]
+resource_name = "Blue Box container_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1.665304, 2, 1.2085224, 3.33563),
+"attribute_data": PackedByteArray("eHCGj5sAY/+bAIaPeHBj/0e1Y/+wcYaPR7WGj7BxY/8DiU6Oa0VyHgOJch5rRU6O081OjjuKch7TzXIeO4pOjjNETo6bAHIeM0RyHpsATo5j/06OCs9yHmP/ch4Kz06O3+lj/3+2ho/f6YaPf7Zj/w=="),
+"format": 34896613399,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkA"),
+"material": SubResource("StandardMaterial3D_o8g73"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("AAAAAI3MVNX//wAADzNU1QAAAAAPM1TV//8AAI3MVNX//wAADzP//wAA//8PM///AAAAAA8z////////DzP//wAAAACNzP+//////43M/7///wAAjcz/vwAA//+NzP+///8AAI3MVNX/////DzNU1f//AAAPM1TV/////43MVNUAAAAADzNU1QAA//+NzFTVAAAAAI3MVNUAAP//DzNU1f////8PM2fHAAAaiwAAZ8cAAP//DzNnx///GosAAGfHAAD//43MxOj///Z6///E6P////+NzMToAAD2ev//xOiqKlTVqipU1aoqVNWqKlTV/z//v/8//7//P/+//z//v/9//3//f/9//3//f/9//3+qqlRVqqpUVaqqVFWqqlRVVVWqqlVVqqpVVaqqVVWqqgAf/uAAH/7gAB/+4AAf/uBmS2ZLZktmS2ZLZktmS2ZL")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6ra6s")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dyu6y"]
+size = Vector3(1.9467163, 1.1114197, 2.1395874)
+
+[node name="Blue Box container" type="Node3D" unique_id=952174849 groups=["AimContainer"]]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1915884969]
+collision_layer = 2
+
+[node name="FloorCollision" type="CollisionShape3D" parent="StaticBody3D" unique_id=2093112566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032920837, -0.0024229884, -0.003982544)
+shape = SubResource("BoxShape3D_m6wtb")
+
+[node name="Plane" type="MeshInstance3D" parent="StaticBody3D" unique_id=1912747023]
+transform = Transform3D(1.1998956, 0, 0, 0, 1.1998956, 0, 0, 0, 1.1998956, 0, 0, 0)
+mesh = SubResource("ArrayMesh_0e2v2")
+
+[node name="BlueArea" type="Area3D" parent="StaticBody3D" unique_id=1985512778]
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/BlueArea" unique_id=1286795464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.056488037, 0.62986755, 0.04043579)
+shape = SubResource("BoxShape3D_dyu6y")

@@ -6,10 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://ne0sxch7n3un" path="res://Icon_Image/icon_play.svg" id="3_qdg64"]
 [ext_resource type="Texture2D" uid="uid://8ed52l8xwba2" path="res://Icon_Image/icon_restart.svg" id="4_jjvp0"]
 [ext_resource type="Texture2D" uid="uid://gciyv7arupib" path="res://Icon_Image/icon_quit.svg" id="5_d2s4r"]
-[ext_resource type="PackedScene" uid="uid://brdh3ee7prpiy" path="res://Scene/can.tscn" id="7_1xwsj"]
-[ext_resource type="PackedScene" uid="uid://breh81po17qss" path="res://Scene/robot_arm.tscn" id="9_qdg64"]
+[ext_resource type="Texture2D" uid="uid://djxixftbiw2yh" path="res://Texture/ConveyorBelt.png" id="8_0tcy2"]
+[ext_resource type="PackedScene" uid="uid://dibi00fjealt8" path="res://Scene/Background.tscn" id="8_m42jp"]
+[ext_resource type="PackedScene" uid="uid://clto3jqyaxnx1" path="res://Scene/red_can.tscn" id="9_jjvp0"]
+[ext_resource type="PackedScene" uid="uid://breh81po17qss" path="res://Scene/Robot_Arm.tscn" id="9_qdg64"]
+[ext_resource type="PackedScene" uid="uid://dtvrv8384thaq" path="res://Scene/blue_can.tscn" id="10_d2s4r"]
 [ext_resource type="Texture2D" uid="uid://pvdglnpnqaqt" path="res://Icon_Image/slider_track.svg" id="10_track"]
 [ext_resource type="Texture2D" uid="uid://c8n4jl7bnn6lc" path="res://Icon_Image/slider_knob.svg" id="11_knob"]
+[ext_resource type="PackedScene" uid="uid://b1vux5hfsuio3" path="res://Scene/red_box_container.tscn" id="12_qrljf"]
+[ext_resource type="PackedScene" uid="uid://bq3qg8wu4fp75" path="res://Scene/blue_box_container.tscn" id="13_m42jp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_knv7s"]
 font_size = 64
@@ -25,26 +30,25 @@ outline_color = Color(0.08, 0.12, 0.18, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 0.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jtteh"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iigix"]
-albedo_color = Color(0, 1, 1, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ib10u"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_m6wtb"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_872mj"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_dyu6y"]
-
 [sub_resource type="Curve3D" id="Curve3D_iigix"]
 _data = {
 "points": PackedVector3Array(0.00054597855, 0.01841867, -0.22011718, -0.00054597855, -0.01841867, 0.22011718, -0.058740616, 0, -0.076997854, -0.075401306, -0.08365023, -2.9810138, 0.075401306, 0.08365023, 2.9810138, -0.08345389, 0.10215652, 4.7689714, -0.07168865, 0.016468763, 2.91677, 0.07168865, -0.016468763, -2.91677, 6.7280836, 0.04121399, 4.3704896, 0, 0, 0, 0, 0, 0, 6.758437, 0, 0.03475919),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m42jp"]
+albedo_texture = ExtResource("8_0tcy2")
+metallic_specular = 0.25
+roughness = 0.85
+texture_filter = 5
+
+[sub_resource type="Environment" id="Environment_jtteh"]
+background_mode = 1
+background_color = Color(0.105882354, 0.15294118, 0.20784314, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.84705883, 0.88235295, 0.9098039, 1)
+ambient_light_energy = 0.65
 
 [node name="Node3D" type="Node3D" unique_id=928423187]
 
@@ -179,37 +183,13 @@ label_settings = SubResource("LabelSettings_3cyws")
 horizontal_alignment = 1
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1086703556]
-transform = Transform3D(0.8683094, -0.22178176, 0.44367984, 0.047909416, 0.9277909, 0.37001204, -0.493704, -0.30002847, 0.8162349, 5.136223, 3.2857647, 9.212998)
+transform = Transform3D(0.7696492, -0.22188316, 0.5986719, 0.03113324, 0.94959795, 0.31192064, -0.6377076, -0.22143085, 0.7377652, 4.7342725, 4.360806, 9.455734)
 fov = 95.3802
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=796636455]
-transform = Transform3D(1, 0, 0, 0, 0.9647867, 0.26303345, 0, -0.26303345, 0.9647867, 0, 1.5262649, 15.4645605)
-
-[node name="Collector_01" type="CSGMesh3D" parent="." unique_id=1762751460]
-transform = Transform3D(2.033839, 0, 0, 0, 1.7980038, 0, 0, 0, 1.7446545, -7.808464, -0.87613636, 0.43168926)
-use_collision = true
-mesh = SubResource("BoxMesh_jtteh")
-material = SubResource("StandardMaterial3D_iigix")
-
-[node name="BlueArea" type="Area3D" parent="Collector_01" unique_id=1794772189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.496253, 0, 0)
-collision_mask = 4
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_01/BlueArea" unique_id=1635537091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4582548, 0, 0)
-shape = SubResource("BoxShape3D_ib10u")
-
-[node name="Collector_02" type="CSGMesh3D" parent="." unique_id=1522772164]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.461049, -1.258728, 1.6307659)
-use_collision = true
-mesh = SubResource("BoxMesh_m6wtb")
-material = SubResource("StandardMaterial3D_872mj")
-
-[node name="RedArea" type="Area3D" parent="Collector_02" unique_id=1494247797]
-collision_mask = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collector_02/RedArea" unique_id=1249478882]
-shape = SubResource("BoxShape3D_dyu6y")
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 1.5262649, 15.4645605)
+shadow_enabled = true
+sky_mode = 1
 
 [node name="URoller" type="Node3D" parent="." unique_id=936284798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8409233, -1.7464905, 0)
@@ -219,6 +199,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25145388)
 curve = SubResource("Curve3D_iigix")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="URoller/Path3D" unique_id=2116719743]
+transform = Transform3D(1, 0, 0, 0, 1.997259, -0.05233596, 0, 0.10467192, 0.9986295, 0, -0.14040995, 0)
 polygon = PackedVector2Array(0.6, 0, 0.6, 0.1, -0.6, 0.1, -0.6, 0)
 mode = 2
 path_node = NodePath("..")
@@ -229,14 +210,18 @@ path_rotation = 2
 path_rotation_accurate = false
 path_local = true
 path_continuous_u = true
-path_u_distance = 1.0
+path_u_distance = 2.0
 path_joined = false
+material = SubResource("StandardMaterial3D_m42jp")
+
+[node name="Environment" parent="URoller/Path3D" unique_id=102389200 instance=ExtResource("8_m42jp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.289586, -0.15906644, 1.1369438)
 
 [node name="ItemSpawner" type="Marker3D" parent="URoller" unique_id=699074226 node_paths=PackedStringArray("path_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78108484, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71629786, 0)
 script = ExtResource("3_knv7s")
-item_scene_1 = ExtResource("7_1xwsj")
-item_scene_2 = ExtResource("7_1xwsj")
+item_scene_1 = ExtResource("9_jjvp0")
+item_scene_2 = ExtResource("10_d2s4r")
 path_3d = NodePath("../Path3D")
 
 [node name="Timer" type="Timer" parent="URoller/ItemSpawner" unique_id=1561254422]
@@ -249,11 +234,34 @@ stop_menu = NodePath("../CanvasLayer/StopMenu")
 score_label = NodePath("../CanvasLayer/ScoreLabel")
 arm_slider = NodePath("../CanvasLayer/ArmSliderController")
 
+[node name="AimRayCast" parent="RobotArm" index="2" unique_id=1448463352]
+transform = Transform3D(0.9999998, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 0.9999998, 0.9257109, 5.459149, -6.4934177)
+collision_mask = 5
+
+[node name="Red Box container" parent="." unique_id=2106017807 instance=ExtResource("12_qrljf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0168705, -1.9054776, 1.3699453)
+
+[node name="Plane" parent="Red Box container/StaticBody3D" parent_id_path=PackedInt32Array(2106017807, 731204153) index="0" unique_id=1992562639]
+transform = Transform3D(1.1998956, 0, 0, 0, 1.1998956, 0, 0, 0, 1.1998956, 0, -0.03112495, 0)
+
+[node name="Blue Box container" parent="." unique_id=216120060 instance=ExtResource("13_m42jp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7544456, -1.6391802, 0.7373626)
+
+[node name="Plane" parent="Blue Box container/StaticBody3D" parent_id_path=PackedInt32Array(216120060, 1915884969) index="1" unique_id=1912747023]
+transform = Transform3D(1.1998956, 0, 0, 0, 1.1998956, 0, 0, 0, 1.1998956, 0, -0.24283206, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1596887044]
+environment = SubResource("Environment_jtteh")
+
 [connection signal="pressed" from="CanvasLayer/TouchScreenButton" to="RobotArm" method="_on_touch_screen_button_pressed"]
 [connection signal="gui_input" from="CanvasLayer/ArmSliderController" to="RobotArm" method="_on_swipe_zone_gui_input"]
 [connection signal="pressed" from="CanvasLayer/PauseButton" to="RobotArm" method="_on_pause_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/ResumeButton" to="RobotArm" method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/RestartButton" to="RobotArm" method="_on_restart_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/StopMenu/ButtonsHBox/HomeButton" to="RobotArm" method="_on_home_button_pressed"]
-[connection signal="body_entered" from="Collector_01/BlueArea" to="RobotArm" method="_on_blue_area_body_entered"]
-[connection signal="body_entered" from="Collector_02/RedArea" to="RobotArm" method="_on_red_area_body_entered"]
+[connection signal="body_entered" from="Red Box container/StaticBody3D/RedArea" to="RobotArm" method="_on_red_area_body_entered"]
+[connection signal="body_entered" from="Blue Box container/StaticBody3D/BlueArea" to="RobotArm" method="_on_blue_area_body_entered"]
+
+[editable path="RobotArm"]
+[editable path="Red Box container"]
+[editable path="Blue Box container"]

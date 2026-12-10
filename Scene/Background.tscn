@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dibi00fjealt8"]
+
+[ext_resource type="Texture2D" uid="uid://vnr81yy7sm6o" path="res://Texture/FactoryFloor.png" id="1_01jh5"]
+[ext_resource type="Texture2D" uid="uid://cu47p3bk6apf1" path="res://Texture/FactoryWall.png" id="2_oxexh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1cpw4"]
+albedo_color = Color(0.76862746, 0.8039216, 0.83137256, 1)
+albedo_texture = ExtResource("1_01jh5")
+metallic_specular = 0.2
+roughness = 0.9
+uv1_scale = Vector3(9, 6, 1)
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_jtteh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m6wtb"]
+size = Vector3(20.008965, 0.19360352, 20.011902)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jtteh"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dyu6y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wnefm"]
+albedo_color = Color(0.18039216, 0.22352941, 0.2784314, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ib10u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01jh5"]
+albedo_texture = ExtResource("2_oxexh")
+metallic_specular = 0.2
+roughness = 0.95
+uv1_scale = Vector3(3, 2, 1)
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_m6wtb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v3s02"]
+albedo_texture = ExtResource("2_oxexh")
+metallic_specular = 0.2
+roughness = 0.95
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxexh"]
+albedo_texture = ExtResource("2_oxexh")
+metallic_specular = 0.2
+roughness = 0.95
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 5
+
+[node name="Environment" type="Node3D" unique_id=102389200]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1752614177]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=843037020]
+transform = Transform3D(40, 0, 0, 0, 0.2, 0, 0, 0, 40, 0, -0.1, 0)
+material_override = SubResource("StandardMaterial3D_1cpw4")
+mesh = SubResource("BoxMesh_jtteh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1183000330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008037567, -0.10583496, 0.000579834)
+shape = SubResource("BoxShape3D_m6wtb")
+
+[node name="WorkingPlatform" type="Node3D" parent="." unique_id=1296828044]
+
+[node name="SafetyMarking" type="Node3D" parent="." unique_id=21807539]
+
+[node name="Decoration" type="Node3D" parent="." unique_id=195000663]
+
+[node name="DecoWall" type="Node3D" parent="Decoration" unique_id=1427028189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.694693, 6.9439983, -20.53872)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Decoration/DecoWall" unique_id=777070699]
+transform = Transform3D(-1.9670124e-06, 0, 0.1, 0, 0.4, 0, -45, 0, -4.371139e-09, 0, 1.8901205, 18.561749)
+material_override = SubResource("StandardMaterial3D_jtteh")
+mesh = SubResource("BoxMesh_dyu6y")
+
+[node name="DecoWall2" type="Node3D" parent="Decoration" unique_id=1683305506]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.315622, 6.9439983, 20.107147)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Decoration/DecoWall2" unique_id=2029892669]
+transform = Transform3D(45, 0, 0, 0, 0.4, 0, 0, 0, 0.1, 18.878208, 1.8901205, -1.7081051)
+material_override = SubResource("StandardMaterial3D_jtteh")
+mesh = SubResource("BoxMesh_dyu6y")
+
+[node name="DecoWall3" type="Node3D" parent="Decoration" unique_id=1110483758]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.543867, 6.9439983, -20.067421)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Decoration/DecoWall3" unique_id=658154308]
+transform = Transform3D(-1.9670124e-06, 0, 0.1, 0, 0.4, 0, -45, 0, -4.371139e-09, 0, 1.8901205, 18.561749)
+material_override = SubResource("StandardMaterial3D_jtteh")
+mesh = SubResource("BoxMesh_dyu6y")
+
+[node name="DarkBackground" type="Node3D" parent="Decoration" unique_id=114043100]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Decoration/DarkBackground" unique_id=920452035]
+transform = Transform3D(-1.9670124e-06, 0, 0.2, 0, 10, 0, -45, 0, -8.742278e-09, 19.836433, 4, 0)
+material_override = SubResource("StandardMaterial3D_wnefm")
+mesh = SubResource("BoxMesh_ib10u")
+
+[node name="DarkBackground2" type="Node3D" parent="Decoration" unique_id=114033311]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 40.238293)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Decoration/DarkBackground2" unique_id=1217179049]
+transform = Transform3D(45, 0, 0, 0, 10, 0, 0, 0, 0.2, 38.71464, 4, -20.269846)
+material_override = SubResource("StandardMaterial3D_wnefm")
+mesh = SubResource("BoxMesh_ib10u")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Decoration/DarkBackground2" unique_id=827276455]
+transform = Transform3D(-1.9670124e-06, 0, 0.2, 0, 10, 0, -45, 0, -8.742278e-09, 60.480892, 4, 1.7766258e-06)
+material_override = SubResource("StandardMaterial3D_wnefm")
+mesh = SubResource("BoxMesh_ib10u")
+
+[node name="Wall" type="Node3D" parent="." unique_id=1728047894]
+
+[node name="BackWall" type="Node3D" parent="Wall" unique_id=1218159969]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.064, 13, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall/BackWall" unique_id=2036544330]
+transform = Transform3D(45, 0, 0, 0, 30, 0, 0, 0, 0.3, 8.106679e-08, 0, -1.8545914)
+material_override = SubResource("StandardMaterial3D_01jh5")
+mesh = SubResource("BoxMesh_m6wtb")
+
+[node name="LeftWall" type="Node3D" parent="Wall" unique_id=379208443]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.6044445, 13, -22.183502)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall/LeftWall" unique_id=1052052659]
+transform = Transform3D(45, 0, 0, 0, 30, 0, 0, 0, 0.3, 8.106679e-08, 0, -1.8545914)
+material_override = SubResource("StandardMaterial3D_v3s02")
+mesh = SubResource("BoxMesh_m6wtb")
+
+[node name="RightWall" type="Node3D" parent="Wall" unique_id=1767637217]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.6044445, 13, 18.657051)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall/RightWall" unique_id=462698708]
+transform = Transform3D(-1.9670124e-06, 0, 0.3, 0, 30, 0, -45, 0, -1.3113416e-08, 21.977165, 0, 16.981089)
+material_override = SubResource("StandardMaterial3D_oxexh")
+mesh = SubResource("BoxMesh_m6wtb")
+
+[node name="Ceiling" type="Node3D" parent="." unique_id=1291178415]

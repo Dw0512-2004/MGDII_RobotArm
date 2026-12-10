@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://hf6ephyq0tde"]
-
-[ext_resource type="PackedScene" uid="uid://dif1od25opegq" path="res://Box container.glb" id="1_lsp4d"]
-
-[node name="Box container" unique_id=829011124 instance=ExtResource("1_lsp4d")]

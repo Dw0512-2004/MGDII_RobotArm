@@ -11,11 +11,6 @@ func _ready() -> void:
 	get_tree().paused = false
 	if best_score_label:
 		best_score_label.text = "BEST SCORE: " + str(AudioManager.best_score)
-	play_btn.pressed.connect(_on_play_button_pressed)
-	quit_btn.pressed.connect(_on_quit_button_pressed)
-	help_btn.pressed.connect(_on_help_button_pressed)
-	settings_btn.pressed.connect(_on_settings_button_pressed)
-	credits_btn.pressed.connect(_on_credits_button_pressed)
 
 func _on_play_button_pressed() -> void:
 	AudioManager.play_sfx("ui_click")
