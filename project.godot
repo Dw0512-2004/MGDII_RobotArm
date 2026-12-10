@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MGDII"
-run/main_scene="res://Scene/UI/MainMenu.tscn"
+run/main_scene="uid://chrqelibcrncx"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://Icon_Image/icon.svg"
 
