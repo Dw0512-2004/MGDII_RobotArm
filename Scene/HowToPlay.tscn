@@ -74,7 +74,7 @@ stretch_mode = 5
 
 [node name="Step1Text" type="Label" parent="MainVBox/CardsHBox/Card1" unique_id=574540515]
 layout_mode = 2
-text = "Drag Left Slider to Aim"
+text = "Slide Bottom-Left Bar to Aim"
 label_settings = SubResource("LabelSettings_caption")
 horizontal_alignment = 1
 
@@ -91,7 +91,7 @@ stretch_mode = 5
 
 [node name="Step2Text" type="Label" parent="MainVBox/CardsHBox/Card2" unique_id=422437550]
 layout_mode = 2
-text = "Tap Claw Button to Grab"
+text = "Tap Green Button to Catch Can"
 label_settings = SubResource("LabelSettings_caption")
 horizontal_alignment = 1
 
@@ -108,7 +108,7 @@ stretch_mode = 5
 
 [node name="Step3Text" type="Label" parent="MainVBox/CardsHBox/Card3" unique_id=1332593068]
 layout_mode = 2
-text = "Drop in Matching Color Bin"
+text = "Tap Again Over Red / Blue Bin"
 label_settings = SubResource("LabelSettings_caption")
 horizontal_alignment = 1
 

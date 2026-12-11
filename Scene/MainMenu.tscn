@@ -6,15 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://dnoyvt164wy4e" path="res://Icon_Image/icon_help.svg" id="3_6nqpc"]
 [ext_resource type="Texture2D" uid="uid://bwxtqwpuduppk" path="res://Icon_Image/icon_settings.svg" id="4_qf8tx"]
 [ext_resource type="Texture2D" uid="uid://c4bfk0qprfn1l" path="res://Icon_Image/icon_credits.svg" id="5_v5kgo"]
+[ext_resource type="Texture2D" path="res://Icon_Image/game_title.png" id="6_title"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v3p41"]
 load_path = "res://.godot/imported/Main_menu_BG.jpeg-2db3a28a862b4961255da6a90a93bc69.ctex"
-
-[sub_resource type="LabelSettings" id="LabelSettings_title"]
-font_size = 64
-font_color = Color(0.95, 0.98, 1, 1)
-outline_size = 8
-outline_color = Color(0.1, 0.16, 0.22, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_best"]
 font_size = 32
@@ -59,21 +54,23 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -230.0
-offset_right = 280.0
-offset_bottom = 180.0
+offset_left = -360.0
+offset_top = -245.0
+offset_right = 360.0
+offset_bottom = 195.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 24
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="CenterVBox" unique_id=1890255902]
+[node name="TitleLogo" type="TextureRect" parent="CenterVBox" unique_id=1890255902]
+custom_minimum_size = Vector2(680, 110)
 layout_mode = 2
-text = "ROBOT ARM"
-label_settings = SubResource("LabelSettings_title")
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_title")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PlayButton" type="TextureButton" parent="CenterVBox" unique_id=1906140538]
 unique_name_in_owner = true
